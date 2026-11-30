@@ -16,7 +16,6 @@ pub type HandlerFn<T> =
     dyn Fn(&T, &ParsedRequest, &PathParams) -> Result<HttpResponse, ApiError> + Send + Sync;
 
 pub fn run<T: Clone + Send + 'static>(
-    isHttps: bool,
     bind_addr: &str,
     worker_threads: usize,
     state: T,
